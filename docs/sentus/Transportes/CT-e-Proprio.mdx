@@ -655,6 +655,61 @@ Rejeição: informado NCM inexistente [item 5]
 6. Pesquise e selecione o **NCM** correto.
 7. Clique em **Confirmar**.
 8. Salve a nota e realize o envio novamente.
+---
+
+Em Transportes -> CTEs próprios
+
+
+---
+
+## CT-e - Rejeição 204: Duplicidade de CT-e
+
+**Entendendo o erro**
+
+Ao transmitir um CT-e para a SEFAZ, o sistema poderá apresentar a seguinte mensagem:
+
+> 204 - Rejeição: Duplicidade de CT-e.
+
+Nessa situação, o CT-e poderá permanecer com a situação
+**Transmitida com Pendência** no Sentus.
+
+Isso ocorre quando o documento já foi autorizado pela SEFAZ,
+mas o sistema não recebeu ou não conseguiu processar
+corretamente o retorno da autorização.
+
+Não é necessário emitir um novo CT-e. Basta realizar
+a consulta de status do documento.
+
+### Como resolver
+
+1. Acesse o menu **Transportes**.
+2. Clique em **CTEs Próprios**.
+3. Localize o CT-e que apresentou a rejeição.
+4. Na coluna **Ações**, clique no botão **(+)**.
+5. Selecione a opção **Eventos**.
+6. Clique no botão **Status**.
+7. Aguarde o retorno da consulta à SEFAZ.
+
+### Resultado esperado
+
+O Sentus realizará uma consulta junto à SEFAZ para
+recuperar o protocolo de autorização do documento.
+
+Após a confirmação da autorização, o sistema atualizará
+automaticamente a situação do CT-e de **Transmitida com
+Pendência** para **Autorizado**.
+
+:::warning[Atenção]
+
+Não exclua o CT-e, não remova sua chave de acesso e não
+emita um novo documento para substituir o CT-e rejeitado.
+
+Caso a consulta de status não atualize a situação do
+documento, entre em contato com o suporte da Datachamp.
+
+:::
+
+---
 
 **Finalizando**
 
