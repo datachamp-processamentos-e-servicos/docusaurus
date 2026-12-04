@@ -26,6 +26,52 @@ O Demonstrativo Gerencial apresenta uma visão gerencial dos resultados da empre
 
 A apuração deve seguir o **regime de competência**: as receitas e despesas são reconhecidas no momento em que ocorrem, independentemente de quando os valores são recebidos ou pagos.
 
+## Definições iniciais
+
+Selecione o **Emitente**, caso não seja indicado, os dados de todos os emitentes serão apresentados.
+
+Indique o **período** ao qual se refere o Demonstrativo.
+
+### Definição do Custo
+
+| Critério | Custo considerado |
+| --- | --- |
+| **Na data da venda** | Custo do item na data da venda. |
+| **Custo atual** | Custo registrado atualmente no item. |
+| **Custo do último inventário** | Custo registrado no último inventário. |
+| **Custo médio atual** | Custo do último inventário, considerando a movimentação posterior. |
+| **Conforme Lançado no Contas a Pagar** | Categoria `04.00` (Caso não tenha lançamentos no período, considera o custo na data da venda) |
+
+### Definição da Comissão
+
+| Critério | Comissão considerada |
+| --- | --- |
+| **Conforme Está na Nota** | |
+| **Conforme Lançado no Contas a Pagar** | Categoria `07.01` (Caso não tenha lançamentos no período, considera a comissão da venda) |
+
+### Definição da Análise da Receita Bruta
+
+- **Grupo do item**;
+- **Subgrupo do item**;
+- **Grupo tributário**;
+- **Operação tributária**;
+- **Tipo do item**;
+- **Centro de custos**;
+- **Modelo do documento**;
+- **Item a item**.
+
+Em seguida, selecione os documentos que farão parte do Demonstrativo e pressione o botão **Pesquisar**.
+
+### Títulos do financeiro
+
+Os títulos do financeiro são considerados como receitas ou despesas.
+
+Caso tenha **centro de custos** e/ou **grupo financeiro** indicado, os títulos só serão considerados se um dos dois estiver configurado para participar do Demonstrativo.
+
+O Sistema busca a configuração do **grupo financeiro**, caso ele não tenha, considerar do **centro de custos**.
+
+Se nenhum dos dois estiver configurado para participar do Demonstrativo, desconsiderar.
+
 ## Estrutura do demonstrativo
 
 ### (+) Receita Bruta — 01.00
@@ -36,16 +82,7 @@ Os valores são obtidos pela consulta aos documentos selecionados pelo usuário,
 
 #### Agrupamento das informações
 
-O sistema permite definir como os dados que compõem a receita bruta serão apresentados. Os agrupamentos disponíveis são:
-
-- **Grupo do item**;
-- **Subgrupo do item**;
-- **Grupo tributário**;
-- **Operação tributária**;
-- **Tipo do item**;
-- **Centro de custos**;
-- **Modelo do documento**;
-- **Item a item**.
+O sistema permite definir como os dados que compõem a receita bruta serão apresentados. Baseado na **Definição da Análise da Receita Bruta**, selecionada anteriormente.
 
 Além de visualizar os valores da receita bruta, é possível analisar a rentabilidade conforme o agrupamento selecionado.
 
@@ -82,14 +119,7 @@ Como a apuração segue o regime de competência, esse valor não representa nec
 
 São os custos diretos relacionados à produção ou à aquisição dos bens e serviços vendidos pela empresa. Incluem o **custo das mercadorias vendidas (CMV)** e o **custo dos serviços prestados (CSP)**.
 
-Os valores são obtidos a partir do custo do item vendido, conforme o critério selecionado:
-
-| Critério | Custo considerado |
-| --- | --- |
-| **Na data da venda** | Custo do item na data da venda. |
-| **Custo atual** | Custo registrado atualmente no item. |
-| **Custo do último inventário** | Custo registrado no último inventário. |
-| **Custo médio atual** | Custo do último inventário, considerando a movimentação posterior. |
+Os valores são obtidos a partir do custo do item vendido, conforme o critério para **definição de custo**, selecionado anteriormente.
 
 #### Redefinição pelo financeiro
 
@@ -126,11 +156,9 @@ Os valores são obtidos pela análise dos lançamentos financeiros classificados
 
 #### Comissões sobre vendas — 07.01
 
-As comissões são obtidas a partir da análise das vendas.
+As comissões são obtidas, conforme definido acima.
 
-Quando houver pagamentos classificados na categoria `07.01`, que identifica as comissões pagas, a apuração das comissões passa a considerar apenas os valores lançados no contas a pagar.
-
-**Essa redefinição não altera os dados utilizados na análise da receita bruta.**
+**A redefinição da comissão, conforme contas a pagar, não altera os dados utilizados na análise da receita bruta.**
 
 ### (=) Resultados Operacionais
 
