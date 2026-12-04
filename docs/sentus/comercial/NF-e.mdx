@@ -414,25 +414,67 @@ A rejeição **391** não deverá mais ser apresentada.
 
 ### Rejeição 502: Erro na Chave de Acesso
 
-A rejeição `502` indica que a **chave de acesso** do documento não corresponde às informações utilizadas na composição do campo `ID`.
+**Como corrigir o erro na chave de acesso da NF-e no Sentus**
 
-Uma possível causa é a existência de uma chave de acesso armazenada incorretamente no documento.
+Esse erro pode ocorrer quando uma NF-e permanece pendente de autorização de um mês para outro, fazendo com que a chave de acesso não corresponda mais às informações atualizadas do documento.
 
-**Como corrigir**
+A SEFAZ pode apresentar a seguinte mensagem:
 
-1. Localize a nota que apresentou a **Rejeição 502**.
-2. Clique no botão **+** para visualizar as opções do documento.
-3. Acesse **Eventos**.
-4. Clique em **Remover chave**.
-5. Após remover a chave, envie a nota novamente.
+:::warning[Rejeição]
 
-Ao realizar o novo envio, o sistema poderá gerar novamente as informações necessárias para a chave de acesso.
+Erro na Chave de Acesso – Campo ID não corresponde à concatenação dos campos correspondentes.
 
-**Validação**
+:::
 
-Verifique o resultado do novo envio. A correção estará validada quando a nota for autorizada sem apresentar novamente a mensagem:
+Para corrigir esse erro, é necessário remover a chave de acesso anterior, atualizar as informações de emissão e enviar a nota fiscal novamente.
 
-`502-Rejeicao: Erro na Chave de Acesso - Campo ID nao corresponde a concatenacao dos campos`
+**Passo a passo**
+
+*1. Localize a NF-e*
+
+Acesse o Sentus e localize a NF-e que apresenta a rejeição.
+
+Certifique-se de que selecionou a nota fiscal correta e de que ela ainda não foi autorizada pela SEFAZ antes de realizar qualquer alteração.
+
+*2. Remova a chave de acesso anterior*
+
+Com a NF-e localizada:
+
+1. Clique em **Eventos**;
+2. Localize o botão **Remover Chave**;
+3. Clique no botão para remover a chave de acesso anterior.
+
+Esse procedimento permite que o sistema gere uma nova chave de acesso com base nas informações atualizadas da NF-e.
+
+*3. Atualize a data de emissão*
+
+Após remover a chave de acesso:
+
+1. Abra a NF-e em modo de edição;
+2. Localize os campos de **Data e Hora de Emissão**;
+3. Atualize a data e o horário de emissão para os valores atuais, respeitando as regras fiscais aplicáveis;
+4. Clique em **Salvar**.
+
+*4. Envie a NF-e novamente*
+
+Após salvar as alterações:
+
+1. Confira se os dados foram atualizados corretamente;
+2. Envie a NF-e novamente para autorização pela SEFAZ;
+3. Aguarde o retorno e verifique se a NF-e foi autorizada.
+
+Caso a rejeição persista, verifique a mensagem retornada pela SEFAZ.
+
+:::important[Importante]
+
+- Utilize a opção **Remover Chave** somente em notas fiscais que ainda não foram autorizadas pela SEFAZ.
+- A alteração da data e da hora de emissão deve respeitar as regras fiscais aplicáveis.
+- Antes de reenviar a NF-e, confira se todas as informações do documento estão corretas.
+- Após o reenvio, certifique-se de que a NF-e foi autorizada pela SEFAZ.
+
+:::
+
+Em caso de dúvidas ou se a rejeição persistir, entre em contato com o suporte da Datachamp, informando a mensagem de erro apresentada pelo sistema.
 
 ---
 
