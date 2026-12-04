@@ -2,40 +2,45 @@
 sidebar_position: 1
 ---
 
-import Youtube from '@site/src/components/Youtube';
+# Como cancelar uma NF-e após a autorização no Sentus
 
-# Cancelar uma NFe ou NFCe 
-- Acesse Comercial → NFe/NFce;
-- Localizar Nota Fiscal, para isso use a pesquisa rápida ou clique no ícone da lupa localizado no canto superior direito para realizar a busca;
-- Em seguida, na linha correspondente à nota fiscal desejada, clique no botão Ações (+), depois clique em eventos e selecione a opção **Cancelamento**;
-- No campo justificativa, informe o motivo do cancelamento, após preencher as informações, clique em **Enviar**.
+Caso seja necessário cancelar uma NF-e após sua correção e autorização, siga o procedimento abaixo.
 
-:::note[Observações Importantes]
+## Passo a passo
 
-- O prazo para cancelamento de uma NFe é de 7 dias a partir da data de autorização da mesma. Para NFCe o pra é de **30 minutos**;
-- Caso o destinatário da nota já tenha emitido a "ciência da emissão" ou a "confirmação da operação", ele precisará fazer o "desconhecimento da operação" para liberar o cancelamento dessa NFe/NFCe;
--	Notas que já foram referenciadas em documentos de carga (CTes ou MDFes) precisam que esses documentos sejam cancelados para poderem ser canceladas posteriormente;
--	O campo de justificativa exige no mínimo 15 caracteres e deve ser descrito o real motivo do cancelamento;
-- NFes que geraram boletos bancários apresentarão uma notificação sobre a vinculação de boletos a essa nota;
-  -	Boletos já enviados ao banco NÃO cancelam automaticamente ao cancelar a nota, para cancelar o boleto nesse caso, comandar baixa diretamente no banco;
-  -	Sistema exige a confirmação de leitura para garantir que o usuário tenha ciência da existência de boletos;
+### 1. Localize a NF-e autorizada
+
+Acesse o Sentus e localize a NF-e que deseja cancelar.
+
+Verifique se a situação do documento está como *Autorizado*.
+
+### 2. Acesse a opção de cancelamento
+
+Com a NF-e localizada:
+
+1. Clique em *Eventos*;
+2. Selecione a opção *Cancelamento*.
+
+### 3. Informe a justificativa
+
+Preencha o campo *Justificativa*, descrevendo de forma clara e objetiva o motivo pelo qual a NF-e precisa ser cancelada.
+
+### 4. Envie o cancelamento
+
+Clique em *Enviar* e aguarde o retorno da SEFAZ.
+
+Confira se o evento de cancelamento foi autorizado e se a situação da NF-e foi atualizada para *Cancelado*.
+
+
 
 :::warning[Importante]
 
-Em caso de impossibilidade de cancelar uma NFe/NFCe, deve-se emitir uma nota de "Estorno de nota não cancelada no prazo legal" ou fazer a emissão de uma nota de devolução, que pode ser emitida pelo destinatário ou pelo próprio emitente da nota que não pôde ser cancelada.
+- A opção *Remover Chave* deve ser utilizada somente quando for necessário corrigir a chave de acesso de uma NF-e ainda não autorizada, após confirmar sua situação na SEFAZ.
+- A alteração da data e da hora de emissão deve respeitar as regras fiscais aplicáveis.
+- Antes de reenviar uma NF-e para autorização, confira se todas as informações do documento estão corretas.
+- O cancelamento de uma NF-e autorizada deve respeitar os prazos e as condições estabelecidos pela SEFAZ.
+- A NF-e somente será considerada cancelada após a autorização do evento de cancelamento pela SEFAZ.
 
 :::
 
-## NFe referenciada em MDFe Encerrado 
-
-Se a NF-e está vinculada a um MDF-e que foi encerrado ela não poderá ser cancelada pela via normal de cancelamento, o encerramento do MDFe não elimina o vínculo com a NFe e não equivale ao cancelamento do MDF-e. Essa regra se aplica mesmo que a NFe esteja vinculado a um CTe que por sua vez esteja vinculado a um MDFe que foi encerrado.
-
-A regra de validação do cancelamento da NF-e determina que, havendo evento “MDF-e Autorizado” ou de "CTe Autorizado", o cancelamento da NF-e somente é permitido quando o MDF-e ou o CTe forem cancelados. Caso contrário, ocorre a Rejeição 690 — “Pedido de Cancelamento para NF-e com CT-e ou MDF-e”.
-
-Um MDF-e já encerrado **não pode ser cancelado**, visto que encerrar o MDF-e significa informar que o transporte terminou, sendo assim uma NFe ou um CTe vinculados a um MDFe encerrado, não podem ser cancelados.
-
-Portanto, a situação fica assim:
-
-O que fazer nesse caso:
-
-A solução passa a depender do motivo pelo qual você precisa anular a NF-e. Pode envolver emissão de NF-e de devolução/entrada, documento de ajuste ou algum procedimento administrativo específico perante a SEFAZ da UF. Não é correto simplesmente emitir outro documento sem analisar se a mercadoria efetivamente circulou e qual operação precisa ser desfeita.
+Em caso de dúvidas ou rejeições durante o cancelamento, entre em contato com o suporte da Datachamp, informando a mensagem de erro apresentada pelo sistema.
