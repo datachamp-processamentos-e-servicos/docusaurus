@@ -433,75 +433,74 @@ Na aba **Inf. Adic.**, informe a mensagem:
 
 ---
 
-## Gerar Carta de Correção de CTe
+## Como emitir uma Carta de Correção de CT-e no Sentus
 
-Acesse:
+A Carta de Correção Eletrônica (CC-e) permite corrigir determinadas informações de um CT-e já autorizado pela SEFAZ, desde que a alteração seja permitida pela legislação fiscal.
 
-**Transporte → CT-e Próprios**
+### Passo a passo
 
-1. Localize o CT-e utilizando a pesquisa rápida ou clique no ícone da lupa, localizado no canto superior direito;
-2. Na linha correspondente ao CT-e, clique em **Ações (+)**;
-3. Clique em **Eventos**;
-4. Selecione a opção **Carta de Correção**.
+#### 1. Localize o CT-e
 
-**Informações da Carta de Correção**
+No Sentus, acesse **Transporte → CT-e Próprios**.
+
+Localize o documento utilizando a pesquisa rápida ou clicando no ícone de lupa, localizado no canto superior direito da tela.
+
+Verifique se o CT-e está com a situação **Autorizado**.
+
+#### 2. Acesse a Carta de Correção
+
+Na linha correspondente ao CT-e, clique em **Ações (+) → Eventos → Carta de Correção**.
+
+#### 3. Preencha as informações
 
 Consulte o XML do CT-e para identificar corretamente o grupo e o campo que precisam ser corrigidos.
 
-Preencha:
+Preencha os seguintes campos:
 
-- **Grupo:** informe o grupo correspondente no XML;
-- **Campo:** informe o campo correspondente no XML;
-- **Item:** mantenha o valor **1**;
-- **Valor:** informe a mensagem ou informação que precisa ser complementada.
+- **Grupo:** informe o grupo correspondente na estrutura do XML;
+- **Campo:** informe o campo que contém a informação incorreta;
+- **Item:** mantenha o valor 1, quando correspondente ao item que deve ser corrigido;
+- **Valor:** informe o conteúdo correto para o campo selecionado.
 
-Após preencher os dados:
+**Exemplo:** em um campo de observações, caso conste "Entrega no depósito A", informe "Entrega no depósito B" como conteúdo corrigido.
+
+*O exemplo é meramente ilustrativo e deve respeitar as regras estabelecidas pela legislação fiscal.*
+
+#### 4. Adicione e envie a correção
+
+Após preencher os campos:
 
 1. Clique em **+ Add** para adicionar a correção;
-2. Revise as informações;
+2. Confira as informações preenchidas;
 3. Clique em **Enviar**.
 
-:::warning[(Atenção)]
-A Carta de Correção não pode ser utilizada para corrigir informações que alterem os valores, os participantes ou as características principais da prestação do serviço.
+#### 5. Verifique o resultado
+
+Confira se a Carta de Correção Eletrônica foi registrada pela SEFAZ.
+
+Caso ocorra alguma rejeição, verifique a mensagem apresentada pelo sistema.
+
+{/* Insira aqui a imagem demonstrativa do procedimento. */}
+
+:::caution[Atenção]
+
+A Carta de Correção Eletrônica possui restrições legais e não deve ser utilizada para realizar alterações como:
+
+- **Valores e impostos:** valor do frete, base de cálculo, alíquota ou valor do ICMS;
+- **Participantes:** alterações que impliquem a mudança dos participantes da prestação, como tomador, remetente, destinatário, expedidor ou recebedor;
+- **Data de emissão:** alteração da data de emissão do CT-e;
+- **Características essenciais da prestação:** alterações de origem, destino ou modalidade que descaracterizem o serviço prestado;
+- **Identificação do CT-e:** alteração do número ou da chave de acesso.
+
 :::
 
-**Informações que não podem ser corrigidas**
+:::important[Importante]
 
-Não é permitido alterar:
+Os campos **Grupo** e **Campo** devem ser preenchidos conforme a estrutura do XML do CT-e.
 
-**Valores da prestação do serviço**
+Em caso de dúvidas sobre o preenchimento dos campos ou sobre as correções permitidas pela legislação fiscal, entre em contato com o suporte da Datachamp.
 
-- Valor total do frete;
-- Base de cálculo do ICMS;
-- Valor do ICMS;
-- Alíquota do ICMS.
-
-**Dados do tomador do serviço**
-
-- CNPJ ou CPF;
-- Inscrição Estadual;
-- Razão Social.
-
-**Identidade dos participantes**
-
-- Remetente;
-- Destinatário;
-- Expedidor;
-- Recebedor.
-
-**Data de emissão**
-
-A data de emissão do CT-e não pode ser alterada por Carta de Correção.
-
-**Características da prestação do serviço**
-
-- Origem ou destino da prestação;
-- Tipo ou modalidade da operação que descaracterize o documento fiscal.
-
-**Identificação do CT-e**
-
-- Chave de acesso;
-- Número do CT-e.
+:::
 
 ---
 
