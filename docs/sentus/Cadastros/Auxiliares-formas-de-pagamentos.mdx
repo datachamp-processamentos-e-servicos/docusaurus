@@ -43,9 +43,6 @@ Informe as informações necessárias, como:
 - Aplicação;
 - Portador;
 - Liquidação;
-- **Liquidação:** define como os títulos financeiros serão liquidados.
-- **Liquida automaticamente:** realiza a liquidação do título conforme a configuração selecionada.
-- **Recebimento por cartão de crédito:** marca o título com o status **"POR CARTÃO"**, porém **não realiza a liquidação automática**. Nessa modalidade, o título deixa de ficar pendente para o cliente, mas permanece em aberto até que seja confirmada a entrada do valor, quando então poderá ser liquidado manualmente.
 - Impressão;
 - Comissão;
 - Tarifa de Cobrança;
@@ -61,6 +58,50 @@ Nesta seção é possível definir os dias de vencimento da forma de pagamento.
 
 Informe o dia desejado e clique em **+ Add** para adicioná-lo à lista. Caso necessário, também é possível remover dias já cadastrados.
 
+## Cadastro de formas de pagamento a prazo
+
+Ao cadastrar uma nova forma de pagamento a prazo, é fundamental preencher corretamente o quadro **Dias de Pagamento** e configurar as opções de **Liquidação**, para que o sistema calcule automaticamente as parcelas, seus respectivos vencimentos e o tratamento dos títulos financeiros.
+
+### Passo a passo
+
+Para cadastrar uma forma de pagamento com vencimentos em 7 e 14 dias, siga os passos abaixo:
+
+1. Selecione o indicador **1 – Pagamento a Prazo**;
+2. Selecione a modalidade de pagamento desejada, como **Boleto Bancário**;
+3. No quadro **Dias de Pagamento**, informe o número **7** e clique em **+ Add**;
+4. Em seguida, informe o número **14** e clique novamente em **+ Add**;
+5. Configure as opções de liquidação conforme a necessidade da operação;
+6. Confira as informações e clique em **Salvar**.
+
+Dessa forma, o sistema calculará automaticamente duas parcelas:
+
+- **Primeira parcela:** vencimento em 7 dias;
+- **Segunda parcela:** vencimento em 14 dias.
+
+### Configurações de liquidação
+
+As configurações de liquidação determinam como os títulos financeiros serão tratados pelo sistema.
+
+- **Liquidação:** define como os títulos financeiros serão liquidados.
+- **Liquida automaticamente:** realiza a liquidação automática do título conforme a configuração selecionada.
+- **Recebimento por cartão de crédito:** identifica o título com o status **POR CARTÃO**, porém não realiza sua liquidação automática. Nessa modalidade, o título deixa de ficar pendente para o cliente, mas permanece em aberto no financeiro até que a entrada do valor seja confirmada. Após essa confirmação, o título poderá ser liquidado manualmente.
+
+:::important[Importante]
+
+- Os dias de pagamento devem ser cadastrados sempre em ordem crescente, do menor para o maior.
+- Informar os prazos apenas na descrição da forma de pagamento não é suficiente.
+- O sistema utiliza os valores cadastrados no quadro **Dias de Pagamento** para calcular as parcelas e seus respectivos vencimentos.
+- Confira as configurações de liquidação antes de salvar a forma de pagamento.
+- Os títulos identificados com o status **POR CARTÃO** não são liquidados automaticamente. A liquidação deverá ser realizada manualmente após a confirmação do recebimento do valor.
+
+:::
+
+:::tip[Dica]
+
+Cadastre as formas de pagamento mais utilizadas pela empresa, como **7/14**, **30/60** ou **30/60/90** dias, para agilizar as próximas emissões de notas fiscais e evitar erros no preenchimento dos vencimentos.
+
+:::
+
 ---
 
 **Finalizando**
@@ -69,4 +110,3 @@ Após revisar as informações, clique em **Salvar** para concluir o cadastro da
 
 - Caso seja necessário editar após a criação da forma de pagamento, clique no lápis na aba **Ações**;
 - Para excluir, na mesma aba de edição, clique em **Excluir**;
-
