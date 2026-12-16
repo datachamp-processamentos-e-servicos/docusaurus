@@ -215,6 +215,75 @@ Clique em **+ Add** para incluir o registro na lista.
 
 ---
 
+## Emissão simplificada: CT-e, MDF-e e CIOT
+
+Na emissão simplificada, o CT-e é gerado a partir dos XMLs das notas. Depois de autorizado, ele dá origem ao MDF-e e, a partir do MDF-e, ao CIOT.
+
+### 1. Gerar o CT-e pelo simplificado
+
+Acesse:
+
+**Transporte → CTe Próprios**
+
+1. Clique em **Opções → Gerar CT-e**.
+2. Confira ou preencha os principais campos:
+   - **Forma Geração** (por exemplo, "Um CTe Globalizado (Diversos Dest)");
+   - **Operação Tributária**;
+   - **Tomador do Serviço**;
+   - **Forma Pagamento** e, se for a prazo, os **Dias**;
+   - **Veículo Tração**;
+   - **Produto Predominante**;
+   - **Condutor** (nome e CPF).
+3. Em **Documentos**, inclua todos os XMLs das notas pelo botão **Upload**.
+4. Informe o **Valor CTe**, o campo principal. O sistema calcula sozinho o peso total e o valor total das notas.
+5. Clique em **Avançar**.
+
+### 2. Ajustar o CT-e antes de autorizar
+
+Depois de clicar em **Avançar**, o CT-e fica com a situação **Em Digitação**.
+
+1. Abra o CT-e.
+2. Na aba **Complemento**, informe o **Município de Final da Prestação**.
+3. Clique em **Salvar**.
+
+### 3. Autorizar o CT-e
+
+1. Clique no ícone do **Globo**.
+2. Clique em **Enviar**.
+
+Se não houver erros, o CT-e é autorizado.
+
+### 4. Gerar o MDF-e
+
+1. Marque o CT-e autorizado (ou mais de um) que fará parte do manifesto.
+2. Clique em **Opções → Gerar MDF-e**.
+
+O MDF-e gerado fica com a situação **Em Digitação**.
+
+### 5. Gerar e enviar o CIOT
+
+1. No MDF-e em digitação, clique em **+** e depois em **Gerar CIOT**. O sistema abre a tela **Contrato de Transporte**.
+2. Confira ou preencha os principais campos:
+   - **Operação** (por exemplo, "01 – Operação Carga Lotação");
+   - **Contratante**, **Contratado**, **Destinatário** e **Condutor**;
+   - **Tipo de Carga** e **Ind. Retorno Vazio**;
+   - **Valor Frete**;
+   - em **Origem / Destino**, o **Destino** e a **Distância**.
+
+   O passo a passo completo de cada campo está em **Transportes › Contratos - Emissão de CIOT**.
+3. Clique em **Salvar**.
+4. Marque o CIOT salvo e clique em **Opções → Enviar**.
+5. Quando o CIOT for autorizado, copie o **número do CIOT** na tela inicial.
+
+### 6. Finalizar e enviar o MDF-e
+
+1. Volte à tela do **MDF-e**.
+2. Informe o **número do CIOT**.
+3. Ajuste o **NCM do produto predominante**.
+4. Clique no ícone do **Globo** para enviar o MDF-e.
+
+---
+
 ## Como emitir CT-e para outros estados
 
 Para emitir um **CT-e para outros estados**, é necessário verificar se a empresa possui as operações tributárias corretamente configuradas no Sentus.
