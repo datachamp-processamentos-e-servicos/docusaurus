@@ -324,26 +324,33 @@ Confira os valores informados antes de confirmar, pois eles irão alterar o valo
 
 A seguir possíveis rejeições de notas, explicações e como corrigi-las.
 
-## NF-e - Como resolver erro de duplicidade - Erro 204
+### Rejeições por duplicidade: 204 e 539
 
-Quando uma NF-e apresentar **erro de duplicidade**, significa que já existe uma nota com a mesma identificação registrada na SEFAZ.
+Existem dois tipos de rejeição por duplicidade, e o procedimento é diferente em cada caso. Confira qual rejeição a SEFAZ retornou antes de começar.
 
-### Como resolver?
+### Rejeição 204 – Duplicidade de NF-e
 
-1. Acesse **Comercial → NF-e** ou, caso esteja na tela de rejeição por duplicidade, retorne à **lista de notas fiscais emitidas**.
-2. Localize a nota que apresentou o erro.
-3. Clique no botão **+ (Eventos)**.
-4. Selecione a opção **Duplicidade**.
+Pode ocorrer quando o botão de envio é clicado duas vezes: a NF-e já foi autorizada pela SEFAZ, mas o Sentus ainda não recebeu o retorno da autorização.
 
-```text
-Importante: Na maioria dos casos, esse procedimento permite recuperar a autorização da NF-e.
-```
+1. Acesse **Comercial → NF-e** e localize a nota.
+2. Clique em **+ (Eventos)**.
+3. Clique em **Status**.
 
-### E se a nota continuar rejeitada?
+O Sentus consulta a SEFAZ e atualiza a situação da nota, caso ela esteja autorizada.
 
-1. Tente **enviar a NF-e novamente**.
-2. Verifique a mensagem de rejeição apresentada pela SEFAZ.
-3. Realize a correção conforme a rejeição informada.
+### Rejeição 539 – Duplicidade de NF-e com diferença na chave de acesso
+
+1. Acesse **Comercial → NF-e** e localize a nota.
+2. Clique em **+ (Eventos)**.
+3. Clique em **Remover Chave**.
+4. Envie a NF-e novamente.
+
+Se a nota já estiver autorizada, a SEFAZ pode retornar a chave de acesso original. Nesse caso:
+
+1. Copie a chave de acesso retornada pela SEFAZ.
+2. Abra a NF-e em modo de edição.
+3. Cole a chave no campo **Chave de Acesso**.
+4. Salve e envie a NF-e novamente.
 
 ---
 
