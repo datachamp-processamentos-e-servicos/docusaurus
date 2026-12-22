@@ -61,13 +61,15 @@ Os principais campos são:
 
 ## Informações do Pagamento
 
-Informe quando necessário:
+Os dados do pagamento são preenchidos automaticamente quando o título é liquidado:
 
 - Data de pagamento.
 - Situação.
 - Juros.
 - Desconto.
 - Valor pago.
+
+Para preencher esses dados, siga os passos de **Liquidar um Título (Dar Baixa)**.
 
 ---
 
@@ -77,6 +79,46 @@ Caso utilize comissão, informe:
 
 - Representante.
 - Valor da comissão.
+
+---
+
+## Liquidar um Título (Dar Baixa)
+
+Liquidar um título é registrar que ele foi recebido.
+
+1. Acesse **Financeiro → Títulos a Receber**.
+2. Localize o título na lista e clique no ícone **$** (**Liquidar**).
+3. Em **Tipo da Baixa**, selecione **Total** ou, se o cliente pagou só uma parte, **Parcial**.
+4. Informe a **Data Pagamento** e o **Valor Pago**.
+5. Se houver, informe os **Juros** e o **Desconto**.
+6. Confira as informações e clique em **Liquidar**.
+
+:::info[O ícone $ não aparece?]
+
+O ícone **$** aparece somente em títulos que ainda podem ser liquidados. Se o título já foi liquidado, consulte a liquidação em **Eventos**.
+
+:::
+
+---
+
+## Estornar uma Liquidação
+
+Se a liquidação foi lançada de forma errada, é possível estorná-la. O título volta a ficar em aberto e pode ser liquidado novamente.
+
+1. Acesse **Financeiro → Títulos a Receber** e localize o título.
+2. Na coluna de ações do título, clique em **Mais Ações (+)** e em **Eventos**. Os eventos guardam as alterações feitas no título, inclusive as liquidações.
+3. Localize o evento de liquidação que deseja estornar.
+4. Clique no **(+)** desse evento e selecione **Estorno de Liquidação**.
+5. Clique em **Salvar**, na tela de eventos, para concluir o estorno.
+
+:::warning[Atenção]
+
+- O estorno só é concluído depois de clicar em **Salvar**.
+- O estorno também remove os juros e os descontos lançados junto com essa liquidação.
+- Não é possível estornar uma liquidação com data anterior ao último fechamento.
+- Se a opção **Estorno de Liquidação** não aparecer, o seu usuário pode não ter permissão. Fale com o administrador do sistema na sua empresa.
+
+:::
 
 ---
 
