@@ -172,7 +172,35 @@ Após realizar a correção, salve novamente.
 
 ---
 
+### Rejeição E0008 – Data de emissão da DPS posterior à data do processamento
+
+**Mensagem**
+
+```text
+Codigo [E0008] Descricao [Erro na emissão da NFS-e] Complemento [A data de emissão da DPS não pode ser posterior à data do seu processamento.]
+```
+
+**Por que ocorre**
+
+A **data e hora de emissão** da DPS está adiantada em relação ao momento em que o Sistema Nacional NFS-e processou o documento. Isso acontece, por exemplo, quando a DPS é preenchida com a data de amanhã ou com um horário que ainda não chegou.
+
+**Como corrigir**
+
+1. Acesse **Serviços → DPS**.
+2. Localize a DPS rejeitada e clique em **Editar**.
+3. Em **Dados Gerais**, no campo **Emissão**, informe a data e a hora atuais ou anteriores. Confira também a hora, não só o dia.
+4. Confira o campo **Competência**: ela não pode ser posterior à data de emissão. Se for, a nota volta com a rejeição **E0015**.
+5. Clique em **Salvar**.
+6. Na lista de DPS, clique em **Enviar** para transmitir novamente.
+
+:::tip[Informação]
+
+Se a nota precisa sair com uma data futura, aguarde esse dia para enviar a DPS. O Sistema Nacional não aceita data de emissão adiantada.
+
+:::
+
+---
+
 **Finalizando**
 
 Após revisar todas as informações, clique em **Confirmar** para concluir o cadastro e prosseguir com a emissão da NFSe/DPS.
-
