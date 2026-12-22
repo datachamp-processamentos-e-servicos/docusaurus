@@ -21,41 +21,109 @@ sidebar_position: 6
 
 ---
 
-## Gerar Novo Arquivo
+## Como gerar o SPED e outros arquivos fiscais
 
-Acesse:
+### Antes de gerar
 
-**Tributos → Repositório de Arquivos**
+Confirme com a contabilidade o tipo de arquivo, o período, se ele é original ou retificador e se precisa de inventário ou de Bloco K.
 
-1. Clique em **+ Novo** para gerar um novo arquivo ou selecione um registro existente para consultar;
-2. Informe o período desejado;
-3. Selecione o tipo de arquivo e os demais parâmetros necessários;
-4. Clique em **Opções** para realizar a geração do arquivo.
+No Sentus, confira se:
+
+- As notas fiscais de entrada e os CT-es de terceiros do período estão **auditados**;
+- O inventário foi fechado na data correta, em **Estoque → Suprimentos → Inventário → + Fechamento**, quando o arquivo exigir;
+- As informações de produção e de estoque estão atualizadas, quando houver Bloco K.
+
+:::warning[Atenção]
+Ao gerar um arquivo **EFD Fiscal** ou **EFD Contribuições**, de qualquer variação, o Sentus registra a **Data Final** do arquivo como **Data Fechamento** do emitente. Depois disso, o sistema não permite lançamentos com data igual ou anterior a ela. Termine os lançamentos do período antes de gerar.
+:::
+
+### Passo a passo
+
+1. Acesse **Tributos → Repositório de Arquivos** e clique em **+ Novo**;
+2. Informe a **Data Inicial** e a **Data Final**. Para novembro de 2026, por exemplo, 01/11/2026 e 30/11/2026;
+3. Selecione o **Tipo do Arquivo** e preencha os demais campos;
+4. Clique em **Avançar**;
+5. Confira os **Dados do Contabilista** e as demais informações da tela;
+6. Clique em **Gerar**;
+7. Na lista de arquivos gerados, clique no ícone de **Download** para baixar o arquivo.
+
+Para os tipos **EFD REINF** e **FCI**, não há o botão **Avançar**: clique em **Salvar**.
+
+Depois, envie o arquivo para a contabilidade ou importe no programa validador. O Sentus gera o arquivo EFD, mas não faz a transmissão: a validação, a assinatura e o envio são feitos no programa da obrigação.
 
 ---
 
-## Informações da Geração
+## Campos da geração do arquivo
 
-Nesta seção são definidos os parâmetros utilizados para gerar o arquivo fiscal.
+Alguns campos só ficam disponíveis para determinados tipos de arquivo:
 
-Preencha as principais informações, como:
+| Campo | O que informar | Disponível em |
+| --- | --- | --- |
+| **Finalidade** | **Original** para a primeira entrega ou **Retificadora** para corrigir uma entrega anterior | Todos, menos SISDEVIN |
+| **Situação Fiscal** | Abertura, cisão, fusão, incorporação ou encerramento, somente quando a empresa estiver nessa situação | EFD Contribuições |
+| **Recibo** | Número do recibo da escrituração anterior | EFD Contribuições retificadora |
+| **Emitente** | **Selecionado** (só a empresa atual) ou **Todos** | EFD Contribuições |
+| **Tratamento BC** | Se deve descontar o ICMS da base de cálculo do PIS e da COFINS | EFD Contribuições |
+| **Inventário** | Motivo do inventário. O mais comum é **No final no período** | EFD Fiscal |
+| **Data Inventário** | Data em que o inventário foi fechado | EFD Fiscal, quando houver inventário |
+| **Bloco K** | Modalidade do controle de produção e estoque | EFD Fiscal |
+| **Produto Acabado** | Se o produto acabado deve ser avaliado por 70% do maior preço de venda | EFD Fiscal |
 
-- Data Inicial;
-- Data Final;
-- Tipo do Arquivo;
-- Finalidade;
-- Situação Fiscal;
-- Inventário;
-- Data do Inventário;
-- Bloco K;
-- Produto Acabado;
-- Emitente;
-- Tratamento BC;
-- Recibo;
-- Tags;
-- Observação.
+### Opções do Bloco K
 
-Essas informações definem como o arquivo será gerado pelo sistema.
+- **Sem Bloco K:** não gera o Bloco K;
+- **Sem Movimento (K001 e K990):** gera somente a abertura e o encerramento. É a opção que já vem selecionada;
+- **Sem Movimento (K001, K100 e K990):** gera também o período de apuração;
+- **Estoque Escriturado (K200):** gera o estoque e exige inventário fechado;
+- **Completo:** gera o estoque e as informações de produção, e também exige inventário fechado.
+
+:::warning[Atenção]
+Não use **Sem Movimento** só para evitar o Bloco K. A opção correta depende da obrigação da empresa e deve ser definida pela contabilidade.
+:::
+
+---
+
+## Erros ao gerar o SPED
+
+Quando há um destes problemas, o Sentus mostra a mensagem na tela e **não gera** o arquivo:
+
+| Mensagem | O que fazer |
+| --- | --- |
+| NF [número] Não Auditada | Localize a nota de entrada em **Suprimentos → Notas de Entrada**, faça a auditoria e gere novamente |
+| CTe [número] Não Auditado | Localize o CT-e em **Transportes → CT-e Terceiros**, faça a auditoria e gere novamente |
+| Inventario nao gerado para a data esperada | Confira a **Data Inventário** (ou a **Data Final**, no Bloco K) e se existe inventário fechado nessa data, em **Estoque → Suprimentos → Inventário** |
+
+Se o arquivo for gerado, mas o programa validador apontar erros, corrija as informações no Sentus e gere o arquivo de novo.
+
+### Não consigo lançar ou alterar um documento depois de gerar o SPED
+
+Isso acontece porque a geração do EFD Fiscal ou do EFD Contribuições define a **Data Fechamento** do emitente. Antes de mudar essa data, consulte a contabilidade: se o arquivo já foi entregue, pode ser necessário gerar uma **Retificadora**.
+
+A data fica em **Cadastros → Emitentes**: na linha da empresa, clique em **+ → Fechamento**. A opção aparece para usuários de nível 2 ou superior e deve ser usada somente pelo responsável na empresa.
+
+---
+
+## Tipos de arquivos disponíveis
+
+### Mais utilizados
+
+- **EFD Fiscal:** SPED Fiscal ou EFD ICMS/IPI. Traz as notas fiscais, os documentos de transporte, os cadastros e a apuração do ICMS e do IPI. Pode incluir inventário e Bloco K.
+- **EFD Contribuições:** SPED Contribuições. Traz as receitas, as aquisições, os créditos e a apuração do PIS e da COFINS.
+- **EFD Fiscal (Contab.):** versão da EFD Fiscal para enviar à contabilidade. Use quando o escritório contábil pedir.
+- **EFD Fiscal (Bloco K):** controle da produção e do estoque. Ao selecionar esse tipo, o Sentus já marca **Estoque Escriturado (K200)**.
+- **EFD Fiscal (Bloco H):** EFD Fiscal com o inventário. Ao selecionar esse tipo, o Sentus já marca o inventário **No final no período**, com a data final do arquivo.
+
+### Demais tipos
+
+- **EFD Contribuições (Contab.):** versão da EFD Contribuições para enviar à contabilidade.
+- **EFD REINF:** retenções de tributos, serviços prestados e tomados e rendimentos pagos.
+- **DIRF:** rendimentos pagos e imposto retido na fonte. Foi substituída pelo eSocial e pela EFD-Reinf para fatos a partir de janeiro de 2025. Use somente para períodos anteriores.
+- **ECD - Bloco I:** lançamentos contábeis do Diário Auxiliar. Para gerar, use **Opções → Gerar Diário Auxiliar**, na lista de arquivos. Não é a ECD completa.
+- **SISDEVIN:** Sistema de Declarações Vinícolas, para vinícolas e empresas do setor.
+- **PER DCOMP:** pedido de restituição, ressarcimento ou compensação de tributos federais.
+- **FCI:** Ficha de Conteúdo de Importação, para produtos industrializados com insumos importados.
+
+A escolha do tipo e dos parâmetros deve ser feita com a contabilidade da empresa.
 
 ---
 
@@ -103,7 +171,7 @@ Com a conta contábil cadastrada:
 4. Confira se a conta apresentada é a correta.
 5. Clique em **Salvar**.
 
-## Validação
+### Conferir o vínculo da conta contábil
 
 Acesse novamente a operação tributária e verifique se o campo **Conta Contábil** apresenta a conta que foi vinculada.
 
