@@ -216,6 +216,71 @@ Essa conferência ajuda a evitar a rejeição `698` e garante que as informaçõ
 
 ---
 
+## Rejeição 726: informações da carga lotação no MDF-e
+
+**Mensagem**
+
+```text
+726 - Rejeição: O grupo de informações da carga lotação deve ser informado
+```
+
+**Por que ocorre a rejeição?**
+
+No modal rodoviário, quando o MDF-e tem **apenas um documento fiscal** vinculado (um CT-e ou uma NF-e), a SEFAZ considera a operação como **carga lotação** e exige o local de **carregamento** e o de **descarregamento**.
+
+A regra vale para:
+
+- Prestador de serviço de transporte;
+- Transportador que emite CT-e globalizado;
+- Transporte de carga própria, quando o tipo de transportador é informado no MDF-e.
+
+Essa exigência é da SEFAZ e não depende da emissão do CIOT.
+
+**Como corrigir**
+
+1. Acesse **Transportes → MDF-e**;
+2. Localize o MDF-e rejeitado e abra no modo de edição;
+3. No menu lateral, clique em **Mod.Transp.**;
+4. Selecione a aba **Prod. Pred.** (Produto Predominante);
+5. Preencha os dados do produto:
+
+| Campo | O que informar |
+| --- | --- |
+| **Tipo da Carga** | Tipo de carga correspondente à mercadoria |
+| **Prod. Pred.** | Descrição do produto predominante |
+| **EAN** | Código de barras do produto, quando houver |
+| **NCM** | NCM do produto predominante, somente números. É obrigatório quando há apenas um documento fiscal |
+
+6. No quadro **Carregamento**, informe o **CEP** do local onde a mercadoria é carregada;
+7. No quadro **Descarregamento**, informe o **CEP** do local onde a mercadoria é descarregada;
+8. Salve o MDF-e e envie novamente para a SEFAZ.
+
+:::warning[Atenção]
+
+- Preencha sempre o **Tipo da Carga** e o **Prod. Pred.** Se um deles ficar vazio, o Sentus não envia nenhuma informação dessa aba para a SEFAZ, nem os CEPs.
+- Preencha os **dois** quadros, Carregamento e Descarregamento, com o CEP somente em números.
+- Use o CEP do local real de carga e de descarga, que pode ser diferente do endereço do remetente ou do destinatário.
+
+:::
+
+:::tip[Dica]
+Se o local não tiver CEP, informe a **Latitude** e a **Longitude**. Quando o CEP está preenchido, o Sentus envia somente o CEP.
+:::
+
+### Rejeições 301, 302 e 725: outras informações da carga lotação
+
+Depois de corrigir a 726, a SEFAZ pode apontar outra informação que falta no mesmo MDF-e:
+
+| Rejeição | O que falta | Onde preencher |
+| --- | --- | --- |
+| 725 | Produto predominante | **Mod.Transp. → Prod. Pred.**: Tipo da Carga e Prod. Pred. |
+| 301 | NCM do produto predominante | **Mod.Transp. → Prod. Pred.**: NCM |
+| 302 | Informações de pagamento do frete | Menu lateral **Cobrança** |
+
+Para evitar essas rejeições, confira a aba **Prod. Pred.** e a **Cobrança** antes de enviar um MDF-e com apenas um documento fiscal.
+
+---
+
 ## Rejeições 204 e 539: Duplicidade de MDF-e
 
 **Mensagem**
@@ -461,3 +526,4 @@ Cada MDF-e deve possuir somente os CT-es correspondentes às cargas que serão d
 **Finalizando**
 
 Após revisar todas as informações, clique em **Salvar** para emitir o MDF-e.
+
