@@ -2,45 +2,62 @@
 sidebar_position: 1
 ---
 
-# Como cancelar uma NF-e após a autorização no Sentus
+# Como cancelar uma NF-e ou NFC-e após a autorização no Sentus
 
-Caso seja necessário cancelar uma NF-e após sua correção e autorização, siga o procedimento abaixo.
+Use este procedimento para cancelar uma nota fiscal (NF-e) ou um cupom fiscal (NFC-e) já autorizado.
 
-## Passo a passo
+:::warning[Antes de cancelar]
 
-### 1. Localize a NF-e autorizada
-
-Acesse o Sentus e localize a NF-e que deseja cancelar.
-
-Verifique se a situação do documento está como *Autorizado*.
-
-### 2. Acesse a opção de cancelamento
-
-Com a NF-e localizada:
-
-1. Clique em *Eventos*;
-2. Selecione a opção *Cancelamento*.
-
-### 3. Informe a justificativa
-
-Preencha o campo *Justificativa*, descrevendo de forma clara e objetiva o motivo pelo qual a NF-e precisa ser cancelada.
-
-### 4. Envie o cancelamento
-
-Clique em *Enviar* e aguarde o retorno da SEFAZ.
-
-Confira se o evento de cancelamento foi autorizado e se a situação da NF-e foi atualizada para *Cancelado*.
-
-
-
-:::warning[Importante]
-
-- A opção *Remover Chave* deve ser utilizada somente quando for necessário corrigir a chave de acesso de uma NF-e ainda não autorizada, após confirmar sua situação na SEFAZ.
-- A alteração da data e da hora de emissão deve respeitar as regras fiscais aplicáveis.
-- Antes de reenviar uma NF-e para autorização, confira se todas as informações do documento estão corretas.
-- O cancelamento de uma NF-e autorizada deve respeitar os prazos e as condições estabelecidos pela SEFAZ.
-- A NF-e somente será considerada cancelada após a autorização do evento de cancelamento pela SEFAZ.
+- **Prazo da NF-e:** até **7 dias (168 horas)** após a autorização, no Rio Grande do Sul. Em outros estados o prazo pode ser menor, como 24 horas. Confirme com a contabilidade.
+- **Prazo da NFC-e (cupom fiscal):** até **30 minutos** após a autorização.
+- **Só é possível cancelar documentos autorizados.** Uma nota rejeitada ou em digitação ainda não vale para a SEFAZ, então não há o que cancelar.
+- **A mercadoria não pode ter saído** do estabelecimento.
+- **Documentos e eventos vinculados podem impedir o cancelamento.** Por exemplo: CT-e, MDF-e, nota de devolução que referencia a nota ou a **Confirmação da Operação** feita pelo destinatário. Em alguns casos, é possível cancelar ou estornar primeiro o documento vinculado e depois cancelar a nota.
 
 :::
 
-Em caso de dúvidas ou rejeições durante o cancelamento, entre em contato com o suporte da Datachamp, informando a mensagem de erro apresentada pelo sistema.
+## Passo a passo
+
+### 1. Localize a NF-e ou NFC-e autorizada
+
+Acesse **Comercial → NF-e** ou **Comercial → NFC-e** e localize o documento de uma destas formas:
+
+- na pesquisa rápida, pelo número ou pelo nome do cliente;
+- na busca avançada (ícone da **lupa**), escolhendo a opção **Autorizadas** no campo **Situação**.
+
+Verifique se a situação do documento está como **Autorizada**.
+
+### 2. Acesse a opção de cancelamento
+
+1. Na linha do documento, clique em **Mais Ações (+)** e em **Eventos**.
+2. Clique em **Cancelamento**.
+
+### 3. Informe a justificativa
+
+No campo **Justificativa**, descreva de forma clara o motivo do cancelamento, com no mínimo **15 caracteres**. Evite caracteres especiais e espaços duplos.
+
+### 4. Envie o cancelamento
+
+Clique em **Enviar** e aguarde o retorno da SEFAZ.
+
+Confira se o evento de cancelamento foi autorizado e se a situação do documento mudou para **Cancelada**. O documento só está cancelado depois que a SEFAZ autoriza o evento.
+
+## O prazo de cancelamento já passou
+
+- **NF-e:** emita uma nota de estorno. Veja **Estorno de NF-e Não Cancelada no Prazo Legal** na página da [NF-e](/docusaurus/docs/sentus/comercial/NF-e/).
+- **NFC-e:** fale com a contabilidade para saber como regularizar a venda.
+
+## Rejeições no cancelamento
+
+- **Rejeição 501 – Prazo de cancelamento superior ao previsto na Legislação:** o prazo terminou. Veja a seção acima.
+- **Rejeição 690 – Pedido de Cancelamento para NF-e com CT-e ou MDF-e:** existe um CT-e ou MDF-e vinculado à nota. Cancele primeiro esse documento, se ele ainda puder ser cancelado.
+
+:::warning[Importante]
+
+- A opção **Remover Chave** deve ser utilizada somente quando for necessário corrigir a chave de acesso de uma NF-e ainda não autorizada, após confirmar sua situação na SEFAZ.
+- A alteração da data e da hora de emissão deve respeitar as regras fiscais aplicáveis.
+- Antes de reenviar uma NF-e para autorização, confira se todas as informações do documento estão corretas.
+
+:::
+
+Em caso de dúvidas ou de outras rejeições durante o cancelamento, entre em contato com o suporte da Datachamp e informe a mensagem de erro apresentada pelo sistema.
