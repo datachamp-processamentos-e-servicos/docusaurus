@@ -472,6 +472,67 @@ Clique em **Add** para incluir cada parcela.
 
 ---
 
+## Como encerrar um MDF-e
+
+Depois de concluir a viagem e entregar as mercadorias, encerre o **MDF-e** para informar à SEFAZ que o transporte terminou. Enquanto o MDF-e estiver em aberto, a SEFAZ pode rejeitar novos manifestos para o mesmo veículo.
+
+1. Acesse **Transportes → MDF-e**;
+2. Localize o MDF-e que deseja encerrar. Ele precisa estar **Autorizado**;
+3. Na coluna **Ações**, clique em **+ → Eventos**;
+4. Clique em **Encerramento**;
+5. Confira os campos:
+
+| Campo | O que informar |
+| --- | --- |
+| **Município** | Município onde a viagem terminou. O Sentus preenche com o município do primeiro documento do MDF-e |
+| **Emissão** | Data do encerramento. O Sentus preenche com a data atual |
+| **Encerrado Por** | **0 - Emitente** ou **1 - Terceiros**, se o encerramento for feito por um transportador terceiro |
+
+6. Clique em **Enviar** e aguarde o retorno da SEFAZ.
+
+Depois da autorização do evento, a situação do MDF-e muda para **Encerrado**.
+
+:::warning[Atenção]
+
+- Confirme que todas as entregas do manifesto foram concluídas antes de enviar. O encerramento **não pode ser desfeito**.
+- Se a viagem teve mais de uma entrega, confira o **Município**: ele deve ser o do final da viagem, e não o da primeira entrega.
+- Se a viagem não aconteceu, o caminho é o **Cancelamento** do MDF-e, dentro do prazo da SEFAZ, e não o encerramento.
+
+:::
+
+### Como consultar os MDF-es não encerrados
+
+1. Acesse **Transportes → MDF-e**;
+2. Clique em **Opções → Nao Encerrados**;
+3. Clique em **Consultar**. A consulta usa a empresa (emitente) em que você está no momento.
+
+O Sentus mostra a **chave** e o **protocolo** de cada MDF-e que ainda está em aberto na SEFAZ.
+
+### Rejeições 462, 611, 662 e 686: existe MDF-e não encerrado
+
+Essas rejeições aparecem ao enviar um **novo** MDF-e quando existe um anterior em aberto:
+
+| Rejeição | O que significa |
+| --- | --- |
+| 462 | Há um MDF-e do mesmo veículo em aberto há mais de 5 dias |
+| 611 | Há um MDF-e em aberto para o mesmo veículo e a mesma UF de descarregamento |
+| 662 | Há um MDF-e em aberto para o mesmo veículo no sentido contrário da viagem |
+| 686 | A empresa tem um MDF-e em aberto há mais de 30 dias |
+
+**Como corrigir**
+
+1. Localize o MDF-e em aberto. A mensagem da rejeição pode trazer a chave dele. Se não trouxer, use a consulta **Nao Encerrados**;
+2. Se a viagem já terminou, encerre esse MDF-e;
+3. Envie novamente o MDF-e novo.
+
+Se o MDF-e em aberto não estiver no Sentus, por exemplo, porque foi emitido em outro sistema, use o botão **Encerramento Extra**, na tela **Eventos** de qualquer MDF-e. Ele pede a **chave** e o **protocolo** do MDF-e em aberto e aparece somente para usuários de nível 9 ou superior.
+
+### Rejeição 609: MDF-e já está encerrado
+
+A rejeição 609 indica que o MDF-e já foi encerrado na SEFAZ. Em **Eventos**, clique em **Status** para consultar a situação na SEFAZ e atualizar o Sentus.
+
+---
+
 ## MDF-e com cargas em estados diferentes
 
 Quando uma mesma viagem possui cargas com **descarregamento em estados diferentes**, é necessário emitir um **MDF-e para cada UF de descarregamento**.
@@ -526,4 +587,3 @@ Cada MDF-e deve possuir somente os CT-es correspondentes às cargas que serão d
 **Finalizando**
 
 Após revisar todas as informações, clique em **Salvar** para emitir o MDF-e.
-
