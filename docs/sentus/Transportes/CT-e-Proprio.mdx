@@ -583,9 +583,11 @@ Acesse:
 
 1. Localize o CT-e que será substituído;
 2. Na linha correspondente ao documento, clique no botão **+**;
-3. Acesse **Eventos → Opções → CT-e de Substituição**;
-4. Preencha as informações necessárias;
-5. Prossiga com a emissão do novo CT-e.
+3. Acesse **Eventos → Opções → CT-e de Substituição**. O Sentus gera um novo CT-e em digitação, já com a chave do CT-e original;
+4. Faça as correções necessárias e confira as informações do documento;
+5. Salve e envie o CT-e para autorização da SEFAZ.
+
+Antes de emitir, confira se o tomador já registrou o evento **Prestação de Serviço em Desacordo** no CT-e original. Sem esse evento, a SEFAZ pode retornar a **Rejeição 739**.
 
 **Correção do tomador de CT-e de substituição**
 
@@ -595,7 +597,20 @@ O procedimento é realizado da seguinte forma:
 
 1. O **tomador informado incorretamente no CT-e original** registra o evento **Prestação de Serviço em Desacordo**.
 2. Após o registro do evento, a transportadora emite um **CT-e de Substituição**, informando `tpCTe = 3` e referenciando a chave de acesso do CT-e original.
-3. No CT-e substituto, informe o **tomador correto**.
+3. No CT-e substituto, informe o **tomador correto** e indique a alteração de tomador, como explicado abaixo.
+
+**Como indicar a alteração do tomador no Sentus**
+
+Depois de gerar o CT-e de Substituição:
+
+1. Acesse a aba **Participantes** e altere o tomador do serviço;
+2. Acesse a aba **CT-e Normal** e abra **CT-e de Substituição**;
+3. No campo **Alteração de Tomador**, selecione **1 - Sim**;
+4. Confira as demais informações, salve e envie o documento para a SEFAZ.
+
+:::warning[Atenção]
+Se o tomador for alterado e o campo **Alteração de Tomador** ficar como **Não**, a SEFAZ pode retornar a **Rejeição 738 – A indicação do tomador do CT-e de substituição deve ser igual à do CT-e substituído**.
+:::
 
 Desde a versão `4.00` do CT-e, não é mais necessário emitir previamente um CT-e de anulação.
 
@@ -1136,6 +1151,25 @@ Quando um CT-e Simplificado apresentar valor menor que o correto:
 - Caso o CT-e esteja vinculado a um MDF-e autorizado, será necessário cancelar primeiramente o MDF-e para, posteriormente, cancelar o CT-e.
 - CT-es que possuem Carta de Correção Eletrônica (CC-e) registrada não poderão ser cancelados.
 - Caso o CT-e possua documentos complementares ou de substituição vinculados, poderão existir restrições que impeçam seu cancelamento.
+
+---
+
+## Cancelar um CT-e Fora do Prazo (depois de 7 dias)
+
+Depois do prazo de 7 dias (168 horas), o CT-e não pode mais ser cancelado pelo procedimento normal. Consulte a contabilidade para definir como regularizar o documento.
+
+Conforme a situação, os procedimentos são:
+
+- **CT-e de Substituição:** para corrigir um CT-e emitido com erro, como valor maior que o correto ou tomador errado. Deve ser autorizado em até **60 dias** após a autorização do CT-e original, e o tomador precisa registrar antes o evento **Prestação de Serviço em Desacordo**, em até **45 dias**. Siga os passos de **Como Emitir CT-e de Substituição**, nesta página.
+- **Nota de estorno (NF-e):** para reverter o valor do CT-e quando a contabilidade indicar esse procedimento. Siga os passos de **Emissão de Nota de Estorno de CT-e**, nesta página.
+
+:::warning[Atenção]
+
+- O CT-e de Substituição **não cancela** o CT-e original: ele corrige a prestação e passa a valer no lugar dele.
+- Se a substituição for enviada depois de 60 dias, a SEFAZ pode retornar a **Rejeição 563**.
+- O Sentus permite emitir os documentos, mas a escolha do procedimento fiscal deve ser feita com a contabilidade da empresa.
+
+:::
 
 ---
 
