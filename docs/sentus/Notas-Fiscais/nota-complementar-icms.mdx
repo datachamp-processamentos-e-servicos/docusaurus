@@ -1,0 +1,144 @@
+---
+sidebar_position: 6
+---
+
+# NF-e Complementar de ICMS
+
+A NF-e complementar de ICMS serve para complementar o valor do ICMS que foi informado **a menor** em uma NF-e já autorizada.
+
+---
+
+## Antes de emitir a nota complementar
+
+### Informações que a contabilidade precisa passar
+
+- CFOP da operação;
+- CST de ICMS;
+- Base de cálculo do ICMS;
+- Alíquota do ICMS;
+- Valor do ICMS a ser complementado.
+
+:::important[Importante]
+Tenha essas informações em mãos antes de falar com o suporte do Sentus. Sem elas, não é possível configurar nem emitir a nota corretamente.
+:::
+
+### Operação tributária para complemento de ICMS
+
+Solicite ao suporte do Sentus o cadastro da operação tributária de complemento de ICMS, conforme a orientação da contabilidade.
+
+A operação deve ter o tipo **Complementar (finNFe=2)**. Com esse tipo, o Sentus define a finalidade da nota como **2 - NF-e Complementar** e aceita o item com valor zerado.
+
+### Cadastro do item de complemento
+
+Cadastre um item com estas características:
+
+- **Cód. Item:** ICMS, CICMS ou outro código que esteja livre no cadastro de itens;
+- **Descrição:** COMPLEMENTO DE ICMS;
+- **Grupo Tributário:** o mesmo grupo tributário do item da nota original;
+- **NCM:** 00000000 (oito zeros).
+
+---
+
+## Como emitir uma NF-e complementar de ICMS
+
+### 1. Copie os dados da nota original
+
+1. Acesse **Comercial → NF-e**;
+2. Localize a NF-e que precisa ser complementada e abra a nota;
+3. Copie a **chave de acesso** e anote o **número** da nota.
+
+### 2. Crie a nova nota
+
+1. Em **Comercial → NF-e**, clique em **+ Novo**;
+2. Informe o mesmo cliente da nota original;
+3. No campo **Finalidade NFe**, selecione **2 - NF-e Complementar**;
+4. Avance para a tela de itens.
+
+### 3. Adicione o item de complemento
+
+1. Selecione o item **COMPLEMENTO DE ICMS**;
+2. Selecione a operação tributária de complemento de ICMS;
+3. Deixe o valor do item **zerado (R$ 0,00)**. Se o Sentus preencher um valor, altere para zero;
+4. Clique em **Confirmar**.
+
+:::warning[Atenção]
+Se o Sentus não aceitar o item com valor zerado, volte à primeira tela e confira o campo **Finalidade NFe**. Se ele voltou para **1 - NF-e Normal**, a operação tributária não está com o tipo **Complementar**. Nesse caso, fale com o suporte do Sentus.
+:::
+
+### 4. Informe o ICMS a complementar
+
+1. Na lista de itens, clique no botão **Detalhes** (ícone de lista, ao lado do lápis);
+2. Acesse a aba **Tributos** e depois **ICMS**;
+3. Preencha os campos nesta ordem:
+
+| Campo | O que informar |
+| --- | --- |
+| Trib.ICMS | CST de ICMS indicada pela contabilidade |
+| Base Cálculo ICMS | Base de cálculo indicada pela contabilidade |
+| Alíquota ICMS | Alíquota indicada pela contabilidade |
+
+4. O Sentus calcula o campo **ICMS** automaticamente. Confira se é o valor que deve ser complementado;
+5. Clique em **Confirmar**.
+
+:::warning[Atenção]
+
+- Não use o valor total da nota original como base de cálculo. Use a base indicada pela contabilidade.
+- Depois de ajustar o ICMS, não edite o item pelo **lápis**: ao confirmar por ali, o Sentus recalcula os tributos e o ICMS digitado é perdido. Para corrigir, use sempre o botão **Detalhes**.
+
+:::
+
+### 5. Referencie a nota original
+
+1. Acesse **Doc.Ref.** (Documentos Referenciados);
+2. Clique em **Novo**;
+3. Em **Tipo Documento**, selecione **NF-e/NFC-e**;
+4. Cole a chave de acesso da nota original;
+5. Clique em **Confirmar**.
+
+Informe **somente uma** nota referenciada.
+
+### 6. Confira as informações adicionais
+
+1. Acesse **Inf.Adic.** (Informações Adicionais). Ao salvar a nota, o Sentus também pode direcionar para essa tela;
+2. Clique em **Atualizar**;
+3. Confira se a mensagem do complemento foi preenchida e se o número da nota original está correto.
+
+Exemplo de mensagem:
+
+> Complemento de ICMS cfe. NF-e XXXX.
+
+Se a mensagem não aparecer, confira se a nota original foi informada em **Doc.Ref.** e clique em **Atualizar** de novo. Se continuar em branco, digite a mensagem e avise o suporte do Sentus, pois ela depende da configuração da operação tributária.
+
+### 7. Salve e envie para a SEFAZ
+
+Antes de enviar, confira:
+
+- Cliente e operação tributária;
+- Finalidade: **2 - NF-e Complementar**;
+- Item com valor zerado;
+- CST, base de cálculo, alíquota e valor do ICMS;
+- Chave da nota original em **Doc.Ref.**;
+- Informações adicionais.
+
+Depois, clique em **Salvar** e envie a NF-e para autorização da SEFAZ.
+
+---
+
+## Rejeições da NF-e complementar: 254, 255, 268, 269, 678 e 686
+
+| Rejeição | O que significa | Como resolver |
+| --- | --- | --- |
+| 254 | A nota complementar não tem nota referenciada | Informe a chave da nota original em **Doc.Ref.** |
+| 255 | Há mais de uma nota referenciada | Deixe somente a nota original em **Doc.Ref.** |
+| 268 | A nota referenciada também é uma nota complementar | Informe a chave da nota original, e não a de outro complemento |
+| 269 | A nota referenciada é de outro emitente | Confira a chave: a nota original deve ter o mesmo CNPJ/CPF emitente |
+| 678 | A nota referenciada é de outra UF | Confira a chave: a nota original deve ser da mesma UF do emitente |
+| 686 | A nota referenciada está cancelada | Não é possível complementar uma nota cancelada. Consulte a contabilidade |
+
+Depois de corrigir, salve a nota e envie novamente.
+
+---
+
+**Finalizando**
+
+O Sentus permite emitir a NF-e complementar, mas a operação fiscal, os códigos tributários e os valores devem ser definidos pela contabilidade da empresa.
