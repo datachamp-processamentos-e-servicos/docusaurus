@@ -1,0 +1,52 @@
+---
+sidebar_position: 7
+---
+
+# Transformar cupom fiscal (NFC-e) em NF-e
+
+**Não é possível transformar ou converter um cupom fiscal (NFC-e) já autorizado em NF-e.** São documentos diferentes, e o cupom continua valendo como o documento daquela venda.
+
+Até dezembro de 2026, era comum emitir uma NF-e com CFOP **5.929** ou **6.929** referenciando o cupom. **Desde 14/12/2026 isso não é mais permitido:** a SEFAZ rejeita a NF-e de venda que referencia uma NFC-e, conforme o Ajuste SINIEF 7/2005 e a Nota Técnica 2026.002.
+
+:::warning[Atenção]
+Não emita uma NF-e para a mesma venda enquanto o cupom estiver autorizado. A venda ficaria registrada duas vezes, com imposto e estoque em dobro.
+:::
+
+## O cliente pediu NF-e depois do cupom: o que fazer
+
+### Dentro do prazo de cancelamento do cupom
+
+O prazo é curto: normalmente, até **30 minutos** após a autorização.
+
+1. Confirme que a mercadoria ainda não saiu do estabelecimento;
+2. Cancele o cupom em **Comercial → NFC-e**, pelo caminho **Mais Ações (+) → Eventos → Cancelamento**;
+3. Confira se a situação do cupom mudou para **Cancelada**;
+4. Acesse **Comercial → NF-e** e clique em **+ Novo**;
+5. Informe o cliente, os itens e o pagamento da venda, **sem referenciar o cupom cancelado**;
+6. Salve e transmita a NF-e.
+
+A opção **Duplicar** da tela de NFC-e não serve para isso, porque a cópia também é uma NFC-e.
+
+### Depois do prazo de cancelamento
+
+O cupom permanece como o documento fiscal da venda e não pode ser trocado por uma NF-e. O cliente pode usar o cupom, inclusive para troca e garantia.
+
+Se ele precisar mesmo da NF-e, por exemplo para aproveitar crédito de ICMS, consulte a contabilidade antes de emitir qualquer nota. O tratamento depende do caso e do estado.
+
+## Como evitar o problema
+
+Antes de finalizar a venda, pergunte se o cliente precisa de NF-e. Se precisar, emita direto em **Comercial → NF-e**, sem passar pelo cupom.
+
+Isso é ainda mais importante quando o cliente é empresa e vai revender o produto ou aproveitar crédito de ICMS.
+
+## Rejeições ao referenciar um cupom na NF-e
+
+### Rejeição 375: NF-e com lançamento relativo a Cupom Fiscal referencia uma NFC-e
+
+A NF-e usa o CFOP **5.929** ou **6.929** e tem uma NFC-e em **Documentos Referenciados**. Essa operação não é mais aceita.
+
+### Rejeição 679: Chave de Acesso referenciada com Modelo inválido
+
+A NF-e de saída referencia uma NFC-e, mesmo com outro CFOP. A regra só não se aplica à NF-e **complementar** e à de **devolução**.
+
+**Como resolver a 375 e a 679:** não basta apagar a referência ou trocar o CFOP, porque a venda já está no cupom. Se o cupom ainda está autorizado, não transmita essa NF-e e siga as orientações de **O cliente pediu NF-e depois do cupom**.
