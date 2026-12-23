@@ -31,6 +31,29 @@ sidebar_position: 3
 
 ---
 
+## Duplicar (copiar) um pedido
+
+Use esta opção para criar um pedido novo com os mesmos dados de outro.
+
+1. Acesse **Comercial → Pedidos** e localize o pedido que deseja copiar.
+2. Na coluna **Ações**, clique em **+** e selecione **Duplicar**.
+3. Confirme a mensagem **Deseja duplicar pedido ?**.
+4. O Sentus cria o novo pedido e mostra a mensagem **Salvo com Sucesso!** com o número de identificação (ID) dele.
+5. Abra o novo pedido, confira as informações, faça as alterações necessárias e clique em **Salvar**.
+
+:::note[O que muda na cópia]
+
+- As datas de emissão e de embarque passam a ser as do momento da cópia, e os vencimentos das formas de pagamento são atualizados.
+- Itens que foram excluídos do pedido original não são copiados.
+- Os preços são os mesmos do pedido original. Confira se ainda estão válidos.
+- O pedido pode ficar **Em Análise** se não passar nas validações, como a de limite de crédito. O motivo aparece nas informações adicionais.
+
+:::
+
+Se a opção **Duplicar** não aparecer, o seu usuário pode não ter permissão. Fale com o responsável pelo sistema na empresa.
+
+---
+
 ## Cabeçalho
 
 Nesta seção são registradas as informações principais do pedido.
@@ -146,6 +169,24 @@ Informe as informações necessárias, como:
 Clique em **Confirmar** para adicionar o item à lista.
 
 Os itens incluídos serão exibidos na lista abaixo, permitindo editar ou remover registros quando necessário.
+
+---
+
+## Excluir um item do pedido
+
+1. Acesse **Comercial -> Pedidos** e abra o pedido em **Editar**.
+2. Vá até a etapa **Itens**.
+3. Na lista de itens, localize o item e, na coluna **Ações**, clique no ícone da **lixeira (Excluir)**.
+4. Confirme a exclusão. O Sentus recalcula os totais do pedido.
+5. Confira os totais e a cobrança e clique em **Salvar**. Sem salvar, a exclusão não é gravada.
+
+:::note[Quando não é possível excluir]
+
+- O pedido precisa estar em uma situação que permita edição. Pedido já faturado não pode ser alterado.
+- Itens com a situação **Reprovado** não podem ser excluídos.
+- Usuários com perfil de produção não veem a lixeira.
+
+:::
 
 ---
 
