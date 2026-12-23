@@ -53,6 +53,36 @@ Nesta tela são registradas as movimentações de entrada e saída de estoque.
 
 ---
 
+## Transferir vários itens entre depósitos (Lançamento em Lote)
+
+Use o **Lançamento em Lote** para transferir vários itens de uma vez de um depósito para outro.
+
+1. Acesse **Estoque → Lançamentos**.
+2. Clique em **Opções** e em **Lançamento em Lote**.
+3. No campo **Opções**, selecione **1 - Transferência**.
+4. Confira a **Data**.
+5. Em **Depósito Origem**, selecione de onde os itens vão sair.
+6. Em **Depósito Destino**, selecione para onde os itens vão.
+7. Preencha a **Observação** com o motivo da transferência. Ela é obrigatória.
+8. Em **Itens**, informe a **Referência** ou pesquise o item pelo nome e informe a **Quantidade**. Se o item tiver controle de lote, selecione o **Lote**.
+9. Clique no botão de adicionar, no fim da linha. Repita os passos 8 e 9 para cada item.
+10. Confira a lista e clique em **Salvar**.
+
+O sistema gera, para cada item, uma saída no depósito de origem e uma entrada no depósito de destino.
+
+Na mesma tela, as opções **2 - Entrada** e **3 - Saída** lançam vários itens em um único depósito.
+
+:::warning[Atenção]
+
+- Antes de salvar, confira se há saldo suficiente no depósito de origem.
+- Se aparecer a mensagem de que o depósito **não possui o item**, remova o item da lista ou verifique os depósitos no cadastro dele.
+- Se a opção **Lançamento em Lote** não aparecer, o seu usuário pode não ter permissão. Fale com o administrador do sistema na sua empresa.
+- Depois de salvar, confira os lançamentos na lista.
+
+:::
+
+---
+
 ## Lista de Lançamentos
 
 A tela de consulta permite visualizar todos os lançamentos cadastrados e realizar ações sobre eles.
