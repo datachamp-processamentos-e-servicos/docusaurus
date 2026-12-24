@@ -720,6 +720,49 @@ A correção estará validada quando a nota for autorizada sem apresentar novame
 
 ---
 
+### Rejeição 1010: documento referenciado na nota e no item
+
+**Mensagem**
+
+`1010 - Rejeição: NF-e com referenciamento de documento a nível de nota e a nível de item [nItem: 999]`
+
+**O que significa**
+
+A NF-e referencia documentos fiscais de duas formas ao mesmo tempo: na **nota inteira** e em **um ou mais itens**. A SEFAZ não aceita as duas formas juntas, mesmo que os documentos sejam diferentes.
+
+O número do item com problema aparece na própria mensagem, em **[nItem]**.
+
+**Causas mais comuns**
+
+- A nota tem uma chave de acesso em **Doc.Ref.** e um item também tem um documento referenciado.
+- O mesmo documento foi informado na nota e no item.
+
+**Qual forma manter**
+
+| Situação | Mantenha | Remova |
+| --- | --- | --- |
+| A referência vale para a nota toda | A referência da nota | As referências dos itens |
+| Cada item referencia um documento diferente | As referências dos itens | A referência da nota |
+
+**Como corrigir**
+
+1. Abra a nota rejeitada e acesse **Doc.Ref.**.
+2. Confira as duas listas da tela:
+   - **Lista:** documentos referenciados na nota inteira.
+   - **Referenciamento via Itens:** documentos referenciados nos itens.
+3. Remova uma das formas:
+   - **Para remover a referência da nota:** em **Lista**, clique na lixeira de todos os documentos.
+   - **Para remover a referência dos itens:** abra cada item que tenha referência, acesse a aba **Informações Adicionais** e, em **Documentos Referenciados**, clique na lixeira.
+4. Salve a nota e envie novamente.
+
+:::warning[Antes de remover]
+
+Confira se a chave do documento original continua informada na forma que você vai manter. Em caso de dúvida, consulte o suporte ou a contabilidade.
+
+:::
+
+---
+
 ### Rejeição por data e hora atrasadas 
 
 Quando uma **NF-e ou NFC-e** apresentar rejeição por data e hora atrasadas, significa que a data ou o horário informado na nota está fora do período permitido pela SEFAZ.
