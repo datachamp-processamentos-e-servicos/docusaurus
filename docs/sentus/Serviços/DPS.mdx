@@ -29,6 +29,59 @@ Acesse:
 
 ---
 
+## Como emitir uma NFS-e de serviço ou mão de obra
+
+A nota de **mão de obra** é uma Nota Fiscal de Serviço (NFS-e). No Sentus, ela é emitida pela **DPS**, a declaração com os dados usados para gerar a NFS-e.
+
+### Antes de emitir
+
+- A operação tributária de **serviços prestados** precisa estar cadastrada. Se não tiver, solicite ao suporte.
+- O item do serviço precisa ter **Cód. Trib. Nacional**, **Cód. Trib. Municipal** (quando exigido), **NBS** e **Cód. Operação**.
+- Confirme as informações tributárias com a contabilidade.
+
+### Passo a passo
+
+1. Acesse **Serviços → DPS** e clique em **+ Novo**.
+2. Informe o **tomador** (cliente), confira os dados e clique em **Avançar**.
+3. Informe o serviço, a operação tributária, a quantidade, o valor unitário e as retenções, se houver.
+4. Clique em **Calcular Tributação** e confira os valores e o quadro **Tributos e Retenções**.
+5. Clique em **Confirmar** para incluir o serviço.
+6. No menu lateral, acesse **4 - Cobrança** e confira valores, prazos e vencimentos.
+7. Se o serviço envolver obra ou imóvel, acesse **5 - Localização** e preencha os dados.
+8. Clique em **Salvar**.
+9. Na lista de DPS, clique em **Enviar** (ícone de globo) na nota. Na tela seguinte, clique em **Enviar** novamente.
+10. Confira se a nota foi **autorizada**.
+
+:::danger[Salvar não é emitir]
+
+Ao salvar, a DPS fica registrada só no Sentus. A nota só é emitida depois do envio e da autorização.
+
+:::
+
+### Serviços com obra ou imóvel
+
+Em **5 - Localização**, o campo **End. Entrega/Obra** preenche o endereço automaticamente. Escolha um endereço de entrega do cliente ou uma destas opções:
+
+- **Participante em Dados da Obra:** endereço do cliente, para serviços de obra.
+- **Participante em Imóvel:** endereço do cliente, para serviços ligados a um imóvel.
+- **Emitente em Dados da Obra** ou **Emitente em Imóvel:** endereço da sua empresa.
+
+:::warning[Atenção]
+
+- Nem todo serviço exige esses dados. Isso depende do **Cód. Trib. Nacional** e do **Cód. Operação**.
+- A rejeição **E0370** indica que faltam os dados da obra. A **E0372** indica que eles foram informados em um serviço que não permite.
+- Ao escolher o endereço, o Sentus também atualiza os **municípios de prestação e de incidência**. Confira se estão corretos.
+
+:::
+
+:::tip[Informação]
+
+Tributações e retenções que se repetem podem ser configuradas na **Matriz Tributária**. Solicite ao suporte, com as orientações da contabilidade em mãos.
+
+:::
+
+---
+
 ## Dados Gerais
 
 Nesta etapa são informadas as principais informações da nota.
