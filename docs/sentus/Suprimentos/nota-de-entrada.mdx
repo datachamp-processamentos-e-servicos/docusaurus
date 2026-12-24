@@ -242,6 +242,30 @@ Para cada item que estiver com a seta vermelha:
 Após o vínculo ser realizado corretamente, a indicação do item ficará **na cor verde**.
 
 Repita esse procedimento para **todos os itens que estiverem em vermelho**.
+---
+
+## Rejeição 640: interessado sem permissão para consultar a NF-e
+
+A mensagem completa é **CNPJ/CPF do interessado não possui permissão para consultar esta NF-e**. Ela pode aparecer ao buscar uma nota pela chave de acesso, nas **Notas de Entrada** ou no **Repositório DFe**.
+
+**O que significa:** a empresa que está consultando não aparece na nota como destinatária, transportadora ou terceiro autorizado. Por isso, a SEFAZ não libera o documento.
+
+**O que fazer:**
+
+1. Confira se a **chave de acesso** digitada é a da nota correta.
+2. Confira se você está na **empresa certa** no Sentus. A consulta usa o CNPJ da empresa selecionada.
+3. Veja no DANFE se o **CNPJ do destinatário** é o da sua empresa.
+4. Se a nota foi emitida para outro CNPJ por engano, fale com o fornecedor.
+5. Se a nota estiver correta, peça o **arquivo XML** ao fornecedor e faça a entrada em **Suprimentos → Notas de Entrada → Novo → Upload XML**.
+
+:::info[Importante]
+
+- Essa rejeição é da consulta. Ela não cancela nem altera a nota.
+- Repetir a consulta com a mesma chave e a mesma empresa não resolve.
+- Se o CNPJ da sua empresa está na nota e a rejeição continua, entre em contato com o suporte e informe a chave de acesso.
+- Depende o caso, o solicitante não é nenhum participante da nota, mas pode solicitar para o fornecedor a autorização para baixar o XML.
+
+:::
 
 ---
 
