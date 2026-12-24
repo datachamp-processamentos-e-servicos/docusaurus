@@ -34,6 +34,48 @@ sidebar_position: 3
 Se houver itens com estoque negativo, o Sentus exibirá uma notificação na tela e bloqueará o salvamento do inventário. Corrija essas pendências antes de salvar.
 
 :::
+
+---
+
+## Fechamento parcial de inventário (mais de um por mês)
+
+O fechamento parcial permite fechar o estoque em **períodos menores dentro do mesmo mês**, como no dia 15 e no último dia. Ele é parcial no período: o fechamento considera todos os itens do estoque, e não apenas alguns.
+
+1. Acesse **Estoque → Inventário**.
+2. Clique em **Opções** e em **+ Fechamento**.
+3. Em **Data Base**, informe a data do fechamento, como **15/11/2026**. O campo já vem com o último dia do mês anterior, então confira antes de continuar.
+4. Em **Tipo**, selecione o tipo de fechamento usado pela empresa, como **Fechamento Físico - Custo Médio do Período**.
+5. Em **Produção**, selecione **0 - Não se aplica** ou, se precisar atualizar os custos de produção, **1 - Reatualizar custo**.
+6. Clique em **Aplicar** e confira as informações.
+7. Clique em **Salvar** para concluir o fechamento.
+
+Repita o procedimento a cada período, sempre em ordem de data. O sistema considera as movimentações a partir do dia seguinte ao último fechamento.
+
+### Exemplo de dois fechamentos por mês
+
+| Fechamento | Data Base |
+| --- | --- |
+| Primeira quinzena de novembro | 15/11/2026 |
+| Segunda quinzena de novembro | 30/11/2026 |
+| Primeira quinzena de dezembro | 15/12/2026 |
+| Segunda quinzena de dezembro | 31/12/2026 |
+
+### Antes de fechar
+
+- Confira as entradas e saídas de estoque do período.
+- Verifique se há documentos ou ajustes de estoque pendentes de lançamento.
+- Confira os saldos e os custos dos produtos.
+- Confirme se a data base está correta.
+
+:::danger[Atenção]
+
+- Depois do fechamento, **não é possível movimentar o estoque com data igual ou anterior à data base**. Se fechar no dia 15, os novos lançamentos só podem ter data a partir do dia 16.
+- Também não é possível fechar um inventário com data anterior à do último fechamento.
+- O tipo **Atualização** apenas atualiza os custos. Ele não fecha o inventário.
+- Se fechou com a data errada, entre em contato com o suporte.
+
+:::
+
 ---
 
 ## Informações do Inventário
