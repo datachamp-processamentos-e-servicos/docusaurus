@@ -254,6 +254,47 @@ Se a nota precisa sair com uma data futura, aguarde esse dia para enviar a DPS. 
 
 ---
 
+### Rejeição RNG9997 – Erro de esquema no elemento "end"
+
+**Mensagem**
+
+`Codigo [RNG9997] Descricao [Erro de esquema.] Complemento [Conteúdo inválido encontrado ao iniciar com o elemento 'end'. Nenhum elemento filho é esperado neste ponto.]`
+
+**O que significa**
+
+O código **RNG9997** é um erro genérico: os dados da DPS não estão no formato exigido pelo ambiente autorizador. O campo **Complemento** da mensagem mostra a causa. Quando ele cita o elemento **'end'**, o problema costuma estar em um dos endereços da nota.
+
+**Possíveis causas**
+
+- **Informação sobrando:** a mensagem diz que **nenhum elemento é esperado neste ponto**. Pode acontecer quando o quadro **Imóvel** tem o código CIB e o endereço preenchidos ao mesmo tempo.
+- **Informação faltando ou inválida:** CEP, logradouro, número, bairro ou município do tomador, da obra ou do imóvel.
+
+**Como corrigir**
+
+1. Acesse **Serviços → DPS** e edite a nota rejeitada.
+2. No menu lateral, acesse **5 - Localização**.
+3. No quadro **Imóvel**, se estiver preenchido, mantenha apenas uma informação: o **Código de Cadastro Imobiliário Brasileiro** ou o **endereço**.
+4. Se a nota tiver endereço de obra ou imóvel, confira CEP, logradouro, número, bairro e município.
+5. Confira também o endereço do **tomador**. Se houver erro, corrija no cadastro do cliente e verifique se a DPS foi atualizada.
+6. Clique em **Salvar** e envie a nota novamente.
+
+:::warning[Atenção]
+
+Não informe um endereço de obra ou imóvel só para tentar resolver a rejeição. Esses dados dependem do **Cód. Trib. Nacional** e do tipo de serviço.
+
+:::
+
+**Se o erro continuar**
+
+Entre em contato com o suporte e envie:
+
+- número da DPS;
+- mensagem completa, incluindo o **Complemento**;
+- **Cód. Trib. Nacional** utilizado;
+- captura de tela do erro.
+
+---
+
 **Finalizando**
 
 Após revisar todas as informações, clique em **Confirmar** para concluir o cadastro e prosseguir com a emissão da NFSe/DPS.
