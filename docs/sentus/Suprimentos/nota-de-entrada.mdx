@@ -242,11 +242,20 @@ Para cada item que estiver com a seta vermelha:
 Após o vínculo ser realizado corretamente, a indicação do item ficará **na cor verde**.
 
 Repita esse procedimento para **todos os itens que estiverem em vermelho**.
+
+Repita esse procedimento para **todos os itens que estiverem em vermelho**.
+
 ---
 
 ## Rejeição 640: interessado sem permissão para consultar a NF-e
 
 A mensagem completa é **CNPJ/CPF do interessado não possui permissão para consultar esta NF-e**. Ela pode aparecer ao buscar uma nota pela chave de acesso, nas **Notas de Entrada** ou no **Repositório DFe**.
+
+:::warning[Não é possível lançar a nota pela chave]
+
+Este é um **erro de consulta**: a SEFAZ não liberou a nota para a sua empresa. Enquanto isso não for resolvido, **não é possível lançar a nota pela chave de acesso**. É preciso ter a **autorização do fornecedor** ou o **arquivo XML** da nota.
+
+:::
 
 **O que significa:** a empresa que está consultando não aparece na nota como destinatária, transportadora ou terceiro autorizado. Por isso, a SEFAZ não libera o documento.
 
@@ -263,7 +272,7 @@ A mensagem completa é **CNPJ/CPF do interessado não possui permissão para con
 - Essa rejeição é da consulta. Ela não cancela nem altera a nota.
 - Repetir a consulta com a mesma chave e a mesma empresa não resolve.
 - Se o CNPJ da sua empresa está na nota e a rejeição continua, entre em contato com o suporte e informe a chave de acesso.
-- Depende o caso, o solicitante não é nenhum participante da nota, mas pode solicitar para o fornecedor a autorização para baixar o XML.
+- Às vezes, a sua empresa não é participante da nota. Nesse caso, peça ao fornecedor a autorização para baixar o XML. Ele precisa incluir o seu CNPJ **antes de emitir a nota**. Depois de emitida, só é possível autorizar uma transportadora. Nos outros casos, peça o arquivo XML.
 
 :::
 
@@ -271,4 +280,5 @@ A mensagem completa é **CNPJ/CPF do interessado não possui permissão para con
 
 **Finalizando**
 
+Após revisar todos os dados da nota, itens, totais e documentos relacionados, clique em **Salvar** para concluir a entrada da NF-e.
 Após revisar todos os dados da nota, itens, totais e documentos relacionados, clique em **Salvar** para concluir a entrada da NF-e.
